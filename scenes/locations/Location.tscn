@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cycl20divgtki"]
+
+[ext_resource type="Script" uid="uid://ctgxen1yymxln" path="res://scripts/location/Location.gd" id="1_scxrk"]
+[ext_resource type="Resource" uid="uid://b5658qg3abm3e" path="res://resources/location/KayiObasi.tres" id="2_irqpn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_scxrk"]
+size = Vector2(39, 26)
+
+[node name="location" type="Area2D" unique_id=626034308]
+script = ExtResource("1_scxrk")
+data = ExtResource("2_irqpn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1981790254]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=849546418]
+position = Vector2(566, 210)
+shape = SubResource("RectangleShape2D_scxrk")
+
+[node name="Label" type="Label" parent="." unique_id=2098139482]
+offset_left = 550.0
+offset_top = 197.0
+offset_right = 590.0
+offset_bottom = 220.0
+text = "Oba"
+
+[node name="SelectionRing" type="Polygon2D" parent="." unique_id=398508012]
+position = Vector2(480.00003, 901)
+scale = Vector2(1.0689656, 1.6241541)
+color = Color(0.5686275, 0.35686275, 0.27058825, 1)
+polygon = PackedVector2Array(16.838684, -453.15897, 143.12903, -453.77466, 145, -400.2083, 15.903198, -400.2083)
+uv = PackedVector2Array(16, -40, 72, -40, 72, 0, 16, 0)

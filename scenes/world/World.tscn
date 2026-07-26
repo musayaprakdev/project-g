@@ -2,12 +2,21 @@
 
 [ext_resource type="Texture2D" uid="uid://8fkxx4s1w3w0" path="res://scenes/world/ChatGPT Image 24 Tem 2026 13_16_53.png" id="1_5qbjp"]
 [ext_resource type="Script" uid="uid://dl1413iojq2ec" path="res://scripts/camera/CameraController.gd" id="2_1oml7"]
+[ext_resource type="PackedScene" uid="uid://cycl20divgtki" path="res://scenes/locations/Location.tscn" id="2_6eebf"]
 
 [node name="World" type="Node2D" unique_id=1952984229]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1106587446]
+[node name="Map" type="Sprite2D" parent="." unique_id=1106587446]
 position = Vector2(581, 326)
 texture = ExtResource("1_5qbjp")
+
+[node name="Locations" type="Node2D" parent="." unique_id=820494374]
+
+[node name="Location" parent="Locations" unique_id=626034308 instance=ExtResource("2_6eebf")]
+
+[node name="Units" type="Node2D" parent="." unique_id=1891462302]
+
+[node name="Effects" type="Node2D" parent="." unique_id=233570091]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1080622782]
 position = Vector2(581, 326)
