@@ -24,8 +24,9 @@ func _input_event(
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 
-			selected = !selected
-			selection_ring.visible = selected
+			
+
+			SelectionManager.select_location(self)
 
 			if data != null:
 				print("Seçildi:", data.location_name)

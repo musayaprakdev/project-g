@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://8fkxx4s1w3w0" path="res://scenes/world/ChatGPT Image 24 Tem 2026 13_16_53.png" id="1_5qbjp"]
 [ext_resource type="Script" uid="uid://dl1413iojq2ec" path="res://scripts/camera/CameraController.gd" id="2_1oml7"]
 [ext_resource type="PackedScene" uid="uid://cycl20divgtki" path="res://scenes/locations/Location.tscn" id="2_6eebf"]
+[ext_resource type="Resource" uid="uid://ddu8pu7pjigwn" path="res://resources/location/Sogut.tres" id="3_gbddb"]
 
 [node name="World" type="Node2D" unique_id=1952984229]
 
@@ -12,7 +13,11 @@ texture = ExtResource("1_5qbjp")
 
 [node name="Locations" type="Node2D" parent="." unique_id=820494374]
 
-[node name="Location" parent="Locations" unique_id=626034308 instance=ExtResource("2_6eebf")]
+[node name="Kayı" parent="Locations" unique_id=626034308 instance=ExtResource("2_6eebf")]
+
+[node name="Sogut" parent="Locations" unique_id=386888615 instance=ExtResource("2_6eebf")]
+position = Vector2(300, 0)
+data = ExtResource("3_gbddb")
 
 [node name="Units" type="Node2D" parent="." unique_id=1891462302]
 

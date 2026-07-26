@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LocationData" format=3 uid="uid://ddu8pu7pjigwn"]
+
+[ext_resource type="Script" uid="uid://diwenmp5mhwj1" path="res://resources/location/LocationData.gd" id="1_2ggo4"]
+
+[resource]
+script = ExtResource("1_2ggo4")
+location_name = "Söğüt"
+population = 45
+soldiers = 12
+food = 180
+gold = 40
+loyalty = 95
+metadata/_custom_type_script = "uid://diwenmp5mhwj1"
