@@ -1,50 +1,376 @@
 [gd_scene format=3 uid="uid://dd0kd15vuaaab"]
 
 [ext_resource type="Script" uid="uid://bkfq1qtrnsvyg" path="res://scripts/ui/GameUI.gd" id="1_r8hcy"]
+[ext_resource type="Texture2D" uid="uid://x3icwdgoi4my" path="res://assets/ui/icons/users.svg" id="2_3pxe2"]
+[ext_resource type="Script" uid="uid://sw3bfsch684j" path="res://scripts/ui/TopBar.gd" id="2_xlnlg"]
+[ext_resource type="Texture2D" uid="uid://bsys457c4wkss" path="res://assets/ui/icons/wheat.svg" id="3_wuuc8"]
+[ext_resource type="Texture2D" uid="uid://ddl1s214oaatq" path="res://assets/ui/icons/trees.svg" id="4_hpfw3"]
+[ext_resource type="Texture2D" uid="uid://bssxbqwypur7u" path="res://assets/ui/icons/mountain.svg" id="5_xlnlg"]
+[ext_resource type="Texture2D" uid="uid://bg1li8kmo4cce" path="res://assets/ui/icons/coins.svg" id="6_k18l8"]
+[ext_resource type="Texture2D" uid="uid://jwknia3wwqe7" path="res://assets/ui/icons/swords.svg" id="7_u7mnf"]
+[ext_resource type="Texture2D" uid="uid://c3os2r8btuk85" path="res://assets/ui/icons/settings.svg" id="8_hpfw3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3pxe2"]
+bg_color = Color(0.18431373, 0.15686275, 0.12941177, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xlnlg"]
+load_path = "res://.godot/imported/search.svg-492b37c5aca7199987b50dd675a91043.ctex"
+
+[sub_resource type="Animation" id="Animation_xlnlg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_k18l8"]
+resource_name = "hover"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u7mnf"]
+_data = {
+&"RESET": SubResource("Animation_xlnlg"),
+&"hover": SubResource("Animation_k18l8")
+}
 
 [node name="GameUi" type="CanvasLayer" unique_id=1199682445]
 script = ExtResource("1_r8hcy")
 
-[node name="SelectedLocationPanel" type="Control" parent="." unique_id=1075588430]
+[node name="Root" type="Control" parent="." unique_id=648052936]
 layout_mode = 3
-anchors_preset = 1
-anchor_left = 1.0
+anchors_preset = 15
 anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
-grow_horizontal = 0
-mouse_filter = 2
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Background" type="Panel" parent="SelectedLocationPanel" unique_id=2093450275]
-layout_mode = 0
-offset_left = -340.0
-offset_top = 20.0
-offset_right = -20.0
-offset_bottom = 440.0
-mouse_filter = 2
+[node name="TopBar" type="PanelContainer" parent="Root" unique_id=438383569]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 64.0
+grow_horizontal = 2
+script = ExtResource("2_xlnlg")
 
-[node name="MarginContainer" type="MarginContainer" parent="SelectedLocationPanel/Background" unique_id=551508422]
+[node name="MarginContainer" type="MarginContainer" parent="Root/TopBar" unique_id=926953814]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Root/TopBar/MarginContainer" unique_id=696725396]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/TopBar/MarginContainer/PanelContainer" unique_id=313173197]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer" unique_id=890723166]
+layout_mode = 2
+
+[node name="LeftGroup" type="HBoxContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1013374666]
+layout_mode = 2
+
+[node name="InfoRow" type="HBoxContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/LeftGroup" unique_id=1567987304]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="TitleLabel" type="Label" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/LeftGroup/InfoRow" unique_id=1445987062]
+layout_mode = 2
+text = "BOZKIR"
+
+[node name="YearLabel" type="Label" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/LeftGroup/InfoRow" unique_id=1517841912]
+layout_mode = 2
+text = "Yıl  552"
+
+[node name="TurnLabel" type="Label" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/LeftGroup/InfoRow" unique_id=1329243375]
+layout_mode = 2
+text = "TUR 1"
+
+[node name="CenterGroup" type="HBoxContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1432854156]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ResourcesRow" type="HBoxContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup" unique_id=703400463]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PopulationChip" type="PanelContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow" unique_id=2022757647]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3pxe2")
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/PopulationChip" unique_id=284202840]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/PopulationChip/MarginContainer" unique_id=234883453]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/PopulationChip/MarginContainer/HBoxContainer" unique_id=244916778]
+modulate = Color(0.9098039, 0.87058824, 0.77254903, 1)
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+texture = ExtResource("2_3pxe2")
+
+[node name="PopulationValue" type="Label" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/PopulationChip/MarginContainer/HBoxContainer" unique_id=1545364867]
+layout_mode = 2
+text = "82"
+
+[node name="FoodChip" type="PanelContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow" unique_id=1733431415]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3pxe2")
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/FoodChip" unique_id=1819562501]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/FoodChip/MarginContainer" unique_id=850359450]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/FoodChip/MarginContainer/HBoxContainer" unique_id=819279245]
+modulate = Color(0.9098039, 0.87058824, 0.77254903, 1)
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+texture = ExtResource("3_wuuc8")
+
+[node name="FoodValue" type="Label" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/FoodChip/MarginContainer/HBoxContainer" unique_id=1826892179]
+layout_mode = 2
+text = "250"
+
+[node name="WoodChip" type="PanelContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow" unique_id=1009378937]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3pxe2")
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/WoodChip" unique_id=948382945]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/WoodChip/MarginContainer" unique_id=659362449]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/WoodChip/MarginContainer/HBoxContainer" unique_id=895836976]
+modulate = Color(0.9098039, 0.87058824, 0.77254903, 1)
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+texture = ExtResource("4_hpfw3")
+
+[node name="WoodValue" type="Label" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/WoodChip/MarginContainer/HBoxContainer" unique_id=192284303]
+layout_mode = 2
+text = "65"
+
+[node name="StoneChip" type="PanelContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow" unique_id=755332659]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3pxe2")
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/StoneChip" unique_id=304195681]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/StoneChip/MarginContainer" unique_id=649426042]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/StoneChip/MarginContainer/HBoxContainer" unique_id=699723652]
+modulate = Color(0.9098039, 0.87058824, 0.77254903, 1)
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+texture = ExtResource("5_xlnlg")
+
+[node name="StoneValue" type="Label" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/StoneChip/MarginContainer/HBoxContainer" unique_id=255830658]
+layout_mode = 2
+text = "45"
+
+[node name="GoldChip" type="PanelContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow" unique_id=1638026083]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3pxe2")
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/GoldChip" unique_id=384539321]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/GoldChip/MarginContainer" unique_id=873471099]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/GoldChip/MarginContainer/HBoxContainer" unique_id=2138257021]
+modulate = Color(0.9098039, 0.87058824, 0.77254903, 1)
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+texture = ExtResource("6_k18l8")
+
+[node name="GoldValue" type="Label" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/GoldChip/MarginContainer/HBoxContainer" unique_id=367299493]
+layout_mode = 2
+text = "120"
+
+[node name="ArmyChip" type="PanelContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow" unique_id=1412328837]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3pxe2")
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/ArmyChip" unique_id=2032537807]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/ArmyChip/MarginContainer" unique_id=1321818738]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/ArmyChip/MarginContainer/HBoxContainer" unique_id=1045428292]
+modulate = Color(0.9098039, 0.87058824, 0.77254903, 1)
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+texture = ExtResource("7_u7mnf")
+
+[node name="ArmyValue" type="Label" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/CenterGroup/ResourcesRow/ArmyChip/MarginContainer/HBoxContainer" unique_id=743935277]
+layout_mode = 2
+text = "35"
+
+[node name="RightGroup" type="HBoxContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1428384480]
+layout_mode = 2
+alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/RightGroup" unique_id=47439164]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SearchButton" type="TextureButton" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/RightGroup/HBoxContainer" unique_id=762364090]
+unique_name_in_owner = true
+layout_mode = 2
+texture_normal = SubResource("CompressedTexture2D_xlnlg")
+
+[node name="ıcon" type="TextureRect" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/RightGroup/HBoxContainer/SearchButton" unique_id=1283555001]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SelectedLocationPanel/Background/MarginContainer" unique_id=1273620681]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/RightGroup/HBoxContainer/SearchButton" unique_id=1233993401]
+libraries/ = SubResource("AnimationLibrary_u7mnf")
+
+[node name="SettingsButton" type="TextureButton" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/RightGroup/HBoxContainer" unique_id=1774154067]
+unique_name_in_owner = true
+layout_mode = 2
+texture_normal = ExtResource("8_hpfw3")
+
+[node name="Icon" type="TextureRect" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/RightGroup/HBoxContainer/SettingsButton" unique_id=2134984395]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/RightGroup/HBoxContainer/SettingsButton" unique_id=988852558]
+
+[node name="BottomSheet" type="PanelContainer" parent="Root" unique_id=1680097732]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/BottomSheet" unique_id=1832299813]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="SelectedLocationPanel/Background/MarginContainer/VBoxContainer" unique_id=1329611705]
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/BottomSheet/MarginContainer" unique_id=284046094]
 layout_mode = 2
 
-[node name="PopulationLabel" type="Label" parent="SelectedLocationPanel/Background/MarginContainer/VBoxContainer" unique_id=349764174]
+[node name="BottomNavigation" type="PanelContainer" parent="Root" unique_id=1833585216]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/BottomNavigation" unique_id=1943164798]
 layout_mode = 2
 
-[node name="SoldierLabel" type="Label" parent="SelectedLocationPanel/Background/MarginContainer/VBoxContainer" unique_id=804631585]
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/BottomNavigation" unique_id=1898864450]
 layout_mode = 2
 
-[node name="FoodLabel" type="Label" parent="SelectedLocationPanel/Background/MarginContainer/VBoxContainer" unique_id=950748032]
-layout_mode = 2
+[node name="FloatingButtons" type="Control" parent="Root" unique_id=357844036]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="GoldLabel" type="Label" parent="SelectedLocationPanel/Background/MarginContainer/VBoxContainer" unique_id=2083780954]
-layout_mode = 2
+[node name="PopupLayer" type="Control" parent="Root" unique_id=1445598319]
+modulate = Color(0.9098039, 0.87058824, 0.77254903, 1)
+self_modulate = Color(0.9098039, 0.87058824, 0.77254903, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="LoyaltyLabel" type="Label" parent="SelectedLocationPanel/Background/MarginContainer/VBoxContainer" unique_id=528056973]
-layout_mode = 2
+[connection signal="mouse_entered" from="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/RightGroup/HBoxContainer/SearchButton" to="Root/TopBar" method="_on_search_button_mouse_entered"]
+[connection signal="mouse_exited" from="Root/TopBar/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/RightGroup/HBoxContainer/SearchButton" to="Root/TopBar" method="_on_search_button_mouse_exited"]
